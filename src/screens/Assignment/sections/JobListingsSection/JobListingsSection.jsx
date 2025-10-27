@@ -1,101 +1,51 @@
 import { Box, Button, Chip, Stack, Typography } from "@mui/material";
-import React, { useState, useEffect } from "react";
+import React from "react";
 
-// ✅ store salary as an array [min, max]
 const jobListings = [
   {
     id: 1,
     title: "Full Stack Developer",
     logo: "https://c.animaapp.com/mglzl09gSzk8BX/img/image-77-2.png",
-    location: "Chennai",
-    jobType: "Full Time",
-    salary: [50, 60],
+  },
+  {
+    id: 2,
+    title: "Node Js Developer",
+    logo: "https://c.animaapp.com/mglzl09gSzk8BX/img/image-79-1.png",
+  },
+  {
+    id: 3,
+    title: "UX/UI Designer",
+    logo: "https://c.animaapp.com/mglzl09gSzk8BX/img/image-78-1.png",
+  },
+  {
+    id: 4,
+    title: "Full Stack Developer",
+    logo: "https://c.animaapp.com/mglzl09gSzk8BX/img/image-77-2.png",
   },
   {
     id: 5,
     title: "Node Js Developer",
     logo: "https://c.animaapp.com/mglzl09gSzk8BX/img/image-79-2.png",
-    location: "Coimbatore",
-    jobType: "Part Time",
-    salary: [50, 60],
-  },
-  {
-    id: 8,
-    title: "UX/UI Designer",
-    logo: "https://c.animaapp.com/mglzl09gSzk8BX/img/image-78-1.png",
-    location: "Bangalore",
-    jobType: "Contract",
-    salary: [50, 60],
-  },
-  {
-    id: 2,
-    title: "Full Stack Developer",
-    logo: "https://c.animaapp.com/mglzl09gSzk8BX/img/image-77-2.png",
-    location: "Coimbatore",
-    jobType: "Part Time",
-    salary: [60, 80],
-  },
-  {
-    id: 4,
-    title: "Node Js Developer",
-    logo: "https://c.animaapp.com/mglzl09gSzk8BX/img/image-79-1.png",
-    location: "Chennai",
-    jobType: "Full Time",
-    salary: [60, 80],
-  },
-  {
-    id: 7,
-    title: "UX/UI Designer",
-    logo: "https://c.animaapp.com/mglzl09gSzk8BX/img/image-78-1.png",
-    location: "Chennai",
-    jobType: "Full Time",
-    salary: [60, 80],
-  },
-  {
-    id: 3,
-    title: "Full Stack Developer",
-    logo: "https://c.animaapp.com/mglzl09gSzk8BX/img/image-77-2.png",
-    location: "Bangalore",
-    jobType: "Contract",
-    salary: [80, 90],
   },
   {
     id: 6,
+    title: "UX/UI Designer",
+    logo: "https://c.animaapp.com/mglzl09gSzk8BX/img/image-78-1.png",
+  },
+  {
+    id: 7,
+    title: "Full Stack Developer",
+    logo: "https://c.animaapp.com/mglzl09gSzk8BX/img/image-77-2.png",
+  },
+  {
+    id: 8,
     title: "Node Js Developer",
     logo: "https://c.animaapp.com/mglzl09gSzk8BX/img/image-79-1.png",
-    location: "Bangalore",
-    jobType: "Contract",
-    salary: [80, 90],
   },
 ];
 
-export const JobListingsSection = ({ filters }) => {
-  const {
-    searchTerm = "",
-    location = "",
-    jobType = "",
-    salaryRange = [50, 90], 
-  } = filters || {};
-
-  const [visibleJobs, setVisibleJobs] = useState(jobListings);
-
-  useEffect(() => {
-    const filtered = jobListings.filter((job) => {
-      const matchesSearch = job.title
-        .toLowerCase()
-        .includes(searchTerm.toLowerCase());
-      const matchesLocation = location ? job.location === location : true;
-      const matchesJobType = jobType ? job.jobType === jobType : true;
-
-      // ✅ salary comparison
-      const matchesSalary =
-        job.salary[0] >= salaryRange[0] && job.salary[1] <= salaryRange[1];
-
-      return matchesSearch && matchesLocation && matchesJobType && matchesSalary;
-    });
-
-    setVisibleJobs(filtered);
-  }, [searchTerm, location, jobType, salaryRange]);
+export const JobListingsSection = () => {
+  const visibleJobs = jobListings.slice(0, 8);
 
   return (
     <Box
@@ -103,7 +53,7 @@ export const JobListingsSection = ({ filters }) => {
         width: "100%",
         display: "flex",
         justifyContent: "center",
-        py: 4,
+        py: 6,
       }}
     >
       <Box
@@ -126,15 +76,16 @@ export const JobListingsSection = ({ filters }) => {
               bgcolor: "white",
               borderRadius: 3,
               boxShadow: "0px 0px 14px rgba(211, 211, 211, 0.15)",
-              width: 370,
-              height: 347,
+              width:385,
+              height: 350,
               position: "relative",
               p: 2.5,
             }}
           >
+          
             <Box
               sx={{
-                width: 75,
+                width: 70,
                 height: 70,
                 display: "flex",
                 alignItems: "center",
@@ -149,10 +100,15 @@ export const JobListingsSection = ({ filters }) => {
               <img
                 src={job.logo}
                 alt={job.title}
-                style={{ width: 45, height: 45, objectFit: "contain" }}
+                style={{
+                  width: 45,
+                  height: 45,
+                  objectFit: "contain",
+                }}
               />
             </Box>
 
+          
             <Chip
               label="24h Ago"
               sx={{
@@ -169,6 +125,7 @@ export const JobListingsSection = ({ filters }) => {
               }}
             />
 
+           
             <Typography
               sx={{
                 fontFamily: "'Satoshi Variable', Helvetica",
@@ -181,7 +138,13 @@ export const JobListingsSection = ({ filters }) => {
               {job.title}
             </Typography>
 
-            <Stack direction="row" alignItems="center" spacing={2} sx={{ mb: 2 }}>
+           
+            <Stack
+              direction="row"
+              alignItems="center"
+              spacing={2}
+              sx={{ mb: 2, flexWrap: "nowrap" }}
+            >
               <Stack direction="row" alignItems="center" spacing={0.5}>
                 <Box
                   component="img"
@@ -189,7 +152,15 @@ export const JobListingsSection = ({ filters }) => {
                   alt="Experience"
                   sx={{ width: 18, height: 18 }}
                 />
-                <Typography sx={{ fontSize: 15, color: "#5a5a5a" }}>
+                <Typography
+                  sx={{
+                    fontFamily: "'Satoshi Variable', Helvetica",
+                    fontWeight: 500,
+                    fontSize: 16,
+                    color: "#5a5a5a",
+                    whiteSpace: "nowrap",
+                  }}
+                >
                   1–3 yr Exp
                 </Typography>
               </Stack>
@@ -201,8 +172,16 @@ export const JobListingsSection = ({ filters }) => {
                   alt="Location"
                   sx={{ width: 18, height: 18 }}
                 />
-                <Typography sx={{ fontSize: 15, color: "#5a5a5a" }}>
-                  {job.location}
+                <Typography
+                  sx={{
+                    fontFamily: "'Satoshi Variable', Helvetica",
+                    fontWeight: 500,
+                    fontSize: 16,
+                    color: "#5a5a5a",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  Onsite
                 </Typography>
               </Stack>
 
@@ -213,12 +192,21 @@ export const JobListingsSection = ({ filters }) => {
                   alt="Salary"
                   sx={{ width: 18, height: 18 }}
                 />
-                <Typography sx={{ fontSize: 14, color: "#5a5a5a" }}>
-                  ₹{job.salary[0]}k - ₹{job.salary[1]}k
+                <Typography
+                  sx={{
+                    fontFamily: "'Satoshi Variable', Helvetica",
+                    fontWeight: 500,
+                    fontSize: 16,
+                    color: "#5a5a5a",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  12LPA
                 </Typography>
               </Stack>
             </Stack>
 
+           
             <Box
               component="ul"
               sx={{
@@ -242,18 +230,21 @@ export const JobListingsSection = ({ filters }) => {
               </li>
             </Box>
 
+           
             <Button
               variant="contained"
               fullWidth
               sx={{
                 bgcolor: "#00aaff",
                 color: "white",
+                fontFamily: "'Satoshi Variable', Helvetica",
                 fontWeight: 700,
                 fontSize: 16,
                 textTransform: "none",
                 borderRadius: "10px",
                 py: 0.8,
                 transform: "translateY(-11px)",
+                boxShadow: "0px 0px 14px rgba(92, 92, 92, 0.15)",
                 "&:hover": { bgcolor: "#0099ee" },
               }}
             >
